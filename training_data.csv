@@ -1,0 +1,51 @@
+skills,job_role
+"Python, Machine Learning, Deep Learning, TensorFlow, Keras, NLP, Data Analysis, Statistics, Pandas, NumPy",Data Scientist
+"Python, R, Statistics, Machine Learning, SQL, Tableau, Data Visualization, Pandas, NumPy, Scikit-learn",Data Scientist
+"Python, Deep Learning, Neural Networks, TensorFlow, PyTorch, Computer Vision, NLP, Mathematics",Data Scientist
+"Python, Statistics, Data Mining, Machine Learning, R, SAS, Big Data, Hadoop, Spark",Data Scientist
+"Python, Machine Learning, AI, Data Analysis, SQL, MongoDB, Statistics, Matplotlib",Data Scientist
+"Python, Data Analysis, Machine Learning, Statistics, R, Tableau, Power BI, Excel",Data Scientist
+"Python, NLP, Deep Learning, TensorFlow, Keras, BERT, Transformers, Text Mining",Data Scientist
+"Python, Machine Learning, Statistics, SQL, Data Visualization, Seaborn, Matplotlib, Pandas",Data Scientist
+"Python, R, Machine Learning, Deep Learning, Statistics, Big Data, Spark, Data Pipeline",Data Scientist
+"Python, Machine Learning, AI, Computer Vision, OpenCV, TensorFlow, Deep Learning",Data Scientist
+"HTML, CSS, JavaScript, React, Node.js, MongoDB, Express, Git, REST API, Bootstrap",Web Developer
+"HTML, CSS, JavaScript, Angular, TypeScript, Node.js, SQL, Git, REST API, Firebase",Web Developer
+"HTML, CSS, JavaScript, Vue.js, Node.js, PostgreSQL, Git, Docker, REST API",Web Developer
+"HTML, CSS, JavaScript, React, Redux, Node.js, Express, MongoDB, GraphQL, AWS",Web Developer
+"HTML, CSS, JavaScript, PHP, MySQL, WordPress, jQuery, Bootstrap, REST API",Web Developer
+"HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, Node.js, Firebase, Vercel",Web Developer
+"HTML, CSS, JavaScript, Angular, TypeScript, Java, Spring Boot, MySQL, REST API",Web Developer
+"HTML, CSS, JavaScript, React, Node.js, Express, PostgreSQL, Docker, Kubernetes",Web Developer
+"HTML, CSS, JavaScript, Vue.js, Nuxt.js, Node.js, MongoDB, GraphQL, Netlify",Web Developer
+"HTML, CSS, JavaScript, React, SASS, Node.js, Express, MySQL, AWS, Git",Web Developer
+"Python, Django, Flask, SQL, PostgreSQL, REST API, Docker, Linux, Git, Redis",Backend Developer
+"Java, Spring Boot, Microservices, SQL, PostgreSQL, Docker, Kubernetes, REST API, Git",Backend Developer
+"Python, FastAPI, SQL, PostgreSQL, Redis, Docker, Kubernetes, AWS, CI/CD, Git",Backend Developer
+"Java, Spring, Hibernate, MySQL, REST API, Microservices, Docker, Jenkins, Git",Backend Developer
+"Node.js, Express, MongoDB, PostgreSQL, REST API, GraphQL, Docker, AWS, Git",Backend Developer
+"Python, Django, REST API, PostgreSQL, Redis, Celery, Docker, Linux, Nginx, Git",Backend Developer
+"Go, Microservices, gRPC, PostgreSQL, Docker, Kubernetes, Redis, CI/CD, AWS",Backend Developer
+"Java, Spring Boot, Kafka, PostgreSQL, Docker, Kubernetes, REST API, CI/CD, Git",Backend Developer
+"Python, Flask, SQLAlchemy, PostgreSQL, Redis, Docker, AWS, REST API, Git, Linux",Backend Developer
+"C#, .NET, SQL Server, REST API, Microservices, Docker, Azure, Git, CI/CD",Backend Developer
+"Python, Machine Learning, Deep Learning, TensorFlow, PyTorch, MLOps, Docker, Kubernetes, AWS",ML Engineer
+"Python, Machine Learning, MLOps, TensorFlow, Scikit-learn, Docker, Kubernetes, CI/CD, AWS",ML Engineer
+"Python, Deep Learning, PyTorch, TensorFlow, Computer Vision, NLP, MLOps, Docker, AWS",ML Engineer
+"Python, Machine Learning, Deep Learning, MLOps, Kubeflow, TensorFlow, Docker, GCP, CI/CD",ML Engineer
+"Python, Machine Learning, AI, TensorFlow, Keras, MLOps, Docker, AWS SageMaker, Airflow",ML Engineer
+"Python, Deep Learning, TensorFlow, PyTorch, MLOps, Feature Engineering, Docker, Kubernetes",ML Engineer
+"Python, Machine Learning, Scikit-learn, TensorFlow, MLOps, Docker, AWS, Data Pipeline, Spark",ML Engineer
+"Python, Machine Learning, Deep Learning, NLP, Computer Vision, TensorFlow, PyTorch, MLOps",ML Engineer
+"Python, ML Pipeline, TensorFlow, Keras, Docker, Kubernetes, CI/CD, AWS, MLflow",ML Engineer
+"Python, Machine Learning, Deep Learning, Reinforcement Learning, TensorFlow, PyTorch, MLOps, Docker",ML Engineer
+"Python, Machine Learning, SQL, Data Analysis, Statistics, Pandas, Excel, Tableau",Data Scientist
+"HTML, CSS, JavaScript, React, Svelte, Node.js, Deno, PostgreSQL, Git, Docker",Web Developer
+"Rust, Python, PostgreSQL, Redis, Docker, Kubernetes, gRPC, CI/CD, Linux, Git",Backend Developer
+"Python, Machine Learning, Deep Learning, ONNX, TensorRT, MLOps, Docker, Edge Computing",ML Engineer
+"Python, R, Julia, Machine Learning, Statistics, SQL, Hadoop, Spark, Data Lake",Data Scientist
+"HTML, CSS, JavaScript, Remix, Astro, Node.js, Prisma, PostgreSQL, Vercel",Web Developer
+"Scala, Java, Kafka, PostgreSQL, Spark, Docker, Kubernetes, CI/CD, AWS, Git",Backend Developer
+"Python, Machine Learning, Deep Learning, Federated Learning, TensorFlow, MLOps, Docker, GCP",ML Engineer
+"Python, Machine Learning, AutoML, Feature Store, Data Pipeline, MLOps, Docker, AWS",ML Engineer
+"Python, Django, Celery, RabbitMQ, PostgreSQL, Redis, Docker, Nginx, AWS, Git",Backend Developer

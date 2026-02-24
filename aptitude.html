@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Practice 150+ aptitude questions for placement exams with explanations">
+    <title>Aptitude Practice (150+ Questions) - SmartHire AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* YouTube Channel Cards */
+        .yt-section {
+            margin-top: 48px;
+        }
+
+        .yt-section-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .yt-section-title i {
+            color: #FF0000;
+        }
+
+        .yt-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        .yt-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .yt-card:hover {
+            border-color: #FF0000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(255, 0, 0, 0.15);
+        }
+
+        .yt-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 0, 0, 0.12);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #FF0000;
+            flex-shrink: 0;
+        }
+
+        .yt-info {
+            flex: 1;
+        }
+
+        .yt-info strong {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .yt-info span {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .yt-link-icon {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .yt-card:hover .yt-link-icon {
+            color: #FF0000;
+        }
+
+        .total-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            background: rgba(0, 212, 170, 0.12);
+            border: 1px solid rgba(0, 212, 170, 0.25);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--accent-2);
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container"><a href="index.html" class="nav-logo">
+                <div class="logo-icon"><i class="fas fa-brain"></i></div><span class="logo-text">Smart<span
+                        class="logo-highlight">Hire</span> AI</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="upload.html" class="nav-link"><i class="fas fa-cloud-upload-alt"></i> Upload</a></li>
+                <li><a href="dashboard.html" class="nav-link"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+                <li><a href="interview.html" class="nav-link"><i class="fas fa-user-tie"></i> Interview</a></li>
+                <li><a href="aptitude.html" class="nav-link active"><i class="fas fa-calculator"></i> Aptitude</a></li>
+                <li><a href="chatbot.html" class="nav-link"><i class="fas fa-robot"></i> AI Chat</a></li>
+                <li><a href="hr-profiles.html" class="nav-link"><i class="fas fa-users"></i> HR Profiles</a></li>
+            </ul><button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1><i class="fas fa-calculator"></i> Aptitude <span class="gradient-text">Practice</span></h1>
+        <p>150+ curated questions with detailed explanations for placement exams</p>
+    </div>
+
+    <section class="aptitude-section" id="aptitudeContent">
+        <div class="category-tabs">
+            <button class="cat-tab active" data-cat="quantitative" onclick="loadAptitudeQuestions('quantitative')">📊
+                Quantitative</button>
+            <button class="cat-tab" data-cat="logical" onclick="loadAptitudeQuestions('logical')">🧩 Logical
+                Reasoning</button>
+            <button class="cat-tab" data-cat="verbal" onclick="loadAptitudeQuestions('verbal')">📝 Verbal
+                Ability</button>
+        </div>
+        <div class="total-badge" id="totalCount">Loading...</div>
+        <div id="questionsList"></div>
+        <div class="score-summary" id="scoreSummary">
+            <h3>🎉 Quiz Complete!</h3>
+            <div class="final-score" id="aptitudeScore">0/0</div>
+            <p style="color:var(--text-secondary);margin-top:8px">Great effort! Keep practicing to improve.</p>
+        </div>
+
+        <!-- YouTube Learning Channels -->
+        <div class="yt-section">
+            <h2 class="yt-section-title"><i class="fab fa-youtube"></i> Recommended YouTube Channels</h2>
+            <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:20px">Learn from the best educators to
+                ace your placement aptitude tests</p>
+            <div class="yt-grid" id="youtubeChannels"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 SmartHire AI. Built with ❤️ for students.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Load aptitude data BEFORE main.js -->
+    <script src="aptitude-data.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

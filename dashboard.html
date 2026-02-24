@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your AI resume analysis results - skills, job prediction, score">
+    <title>Result Dashboard - SmartHire AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Resume Improvement Suggestions */
+        .improvement-card {
+            grid-column: span 2;
+        }
+
+        .improvement-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .improvement-header .dash-card-header {
+            margin-bottom: 0;
+        }
+
+        .suggestions-counter {
+            font-size: 0.8rem;
+            color: var(--accent-3);
+            font-weight: 600;
+            padding: 4px 14px;
+            background: rgba(255, 107, 157, 0.1);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 107, 157, 0.2);
+        }
+
+        .suggestion-category {
+            margin-bottom: 20px;
+        }
+
+        .suggestion-cat-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            transition: var(--transition);
+            animation: suggestionSlide 0.4s ease forwards;
+            animation-delay: var(--delay, 0s);
+            opacity: 0;
+        }
+
+        .suggestion-item:hover {
+            border-color: rgba(108, 99, 255, 0.3);
+            background: rgba(108, 99, 255, 0.04);
+            transform: translateX(4px);
+        }
+
+        @keyframes suggestionSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .suggestion-check {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .suggestion-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .suggestion-text {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .suggestion-text strong {
+            color: var(--text-primary);
+        }
+
+        .suggestion-text em {
+            color: var(--accent-2);
+            font-style: normal;
+        }
+
+        .priority-badge {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 50px;
+            flex-shrink: 0;
+        }
+
+        .priority-badge.high {
+            background: rgba(255, 107, 157, 0.15);
+            color: #FF6B9D;
+            border: 1px solid rgba(255, 107, 157, 0.25);
+        }
+
+        .priority-badge.medium {
+            background: rgba(255, 200, 87, 0.15);
+            color: #FFC857;
+            border: 1px solid rgba(255, 200, 87, 0.25);
+        }
+
+        .priority-badge.low {
+            background: rgba(0, 212, 170, 0.15);
+            color: #00D4AA;
+            border: 1px solid rgba(0, 212, 170, 0.25);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon"><i class="fas fa-brain"></i></div><span class="logo-text">Smart<span
+                        class="logo-highlight">Hire</span> AI</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="upload.html" class="nav-link"><i class="fas fa-cloud-upload-alt"></i> Upload</a></li>
+                <li><a href="dashboard.html" class="nav-link active"><i class="fas fa-chart-bar"></i> Dashboard</a>
+                </li>
+                <li><a href="interview.html" class="nav-link"><i class="fas fa-user-tie"></i> Interview</a></li>
+                <li><a href="aptitude.html" class="nav-link"><i class="fas fa-calculator"></i> Aptitude</a></li>
+                <li><a href="chatbot.html" class="nav-link"><i class="fas fa-robot"></i> AI Chat</a></li>
+                <li><a href="hr-profiles.html" class="nav-link"><i class="fas fa-users"></i> HR Profiles</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1><i class="fas fa-chart-bar"></i> Result <span class="gradient-text">Dashboard</span></h1>
+        <p>Your personalized AI-powered resume analysis results</p>
+    </div>
+
+    <section class="dashboard-section" id="dashboardContent">
+        <div class="dashboard-grid">
+            <!-- Candidate Info -->
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <div class="dash-card-icon" style="background:rgba(108,99,255,0.15);color:var(--accent-1)"><i
+                            class="fas fa-user"></i></div>
+                    <h3>Candidate Info</h3>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                    <div><strong style="font-size:1.3rem" id="candidateName">-</strong></div>
+                    <div style="color:var(--text-secondary);font-size:0.85rem"><i class="fas fa-envelope"
+                            style="margin-right:8px;color:var(--accent-1)"></i><span id="candidateEmail">-</span></div>
+                    <div style="color:var(--text-secondary);font-size:0.85rem"><i class="fas fa-phone"
+                            style="margin-right:8px;color:var(--accent-2)"></i><span id="candidatePhone">-</span></div>
+                </div>
+            </div>
+
+            <!-- Resume Score -->
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <div class="dash-card-icon" style="background:rgba(0,212,170,0.15);color:var(--accent-2)"><i
+                            class="fas fa-chart-pie"></i></div>
+                    <h3>Resume Score</h3>
+                </div>
+                <div class="score-container">
+                    <div class="score-circle" id="scoreCircle">
+                        <div class="score-value"><span id="scoreValue">0</span><span>/100</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predicted Role -->
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <div class="dash-card-icon" style="background:rgba(255,107,157,0.15);color:var(--accent-3)"><i
+                            class="fas fa-briefcase"></i></div>
+                    <h3>Predicted Job Role</h3>
+                </div>
+                <div style="text-align:center;padding:20px 0">
+                    <div style="font-size:1.5rem;font-weight:800;margin-bottom:8px" id="predictedRole">-</div>
+                    <div style="font-size:0.85rem;color:var(--accent-2)" id="confidence">-</div>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="dash-card" style="grid-column: span 2">
+                <div class="dash-card-header">
+                    <div class="dash-card-icon" style="background:rgba(255,200,87,0.15);color:var(--accent-4)"><i
+                            class="fas fa-code"></i></div>
+                    <h3>Extracted Skills</h3>
+                </div>
+                <div class="skills-container" id="skillsTags"></div>
+            </div>
+
+            <!-- Job Probabilities -->
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <div class="dash-card-icon" style="background:rgba(23,195,178,0.15);color:var(--accent-5)"><i
+                            class="fas fa-chart-bar"></i></div>
+                    <h3>Job Match Probabilities</h3>
+                </div>
+                <div id="probabilities"></div>
+            </div>
+
+            <!-- ✅ Resume Improvement Suggestions -->
+            <div class="dash-card improvement-card">
+                <div class="improvement-header">
+                    <div class="dash-card-header">
+                        <div class="dash-card-icon" style="background:rgba(255,107,157,0.12);color:var(--accent-3)"><i
+                                class="fas fa-lightbulb"></i></div>
+                        <h3>✅ Resume Improvement Suggestions</h3>
+                    </div>
+                    <span class="suggestions-counter" id="suggestionsCount">Analyzing...</span>
+                </div>
+                <div id="improvementList">
+                    <p style="text-align:center;color:var(--text-muted);padding:20px">
+                        <i class="fas fa-spinner fa-spin" style="margin-right:8px"></i>Generating suggestions...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Skills to Learn -->
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <div class="dash-card-icon" style="background:rgba(108,99,255,0.15);color:var(--accent-1)"><i
+                            class="fas fa-graduation-cap"></i></div>
+                    <h3>Skills to Learn</h3>
+                </div>
+                <ul class="rec-list" id="recSkills"></ul>
+            </div>
+
+            <!-- Certifications -->
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <div class="dash-card-icon" style="background:rgba(0,212,170,0.15);color:var(--accent-2)"><i
+                            class="fas fa-certificate"></i></div>
+                    <h3>Recommended Certifications</h3>
+                </div>
+                <ul class="rec-list" id="recCerts"></ul>
+            </div>
+
+            <!-- Career Path -->
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <div class="dash-card-icon" style="background:rgba(255,107,157,0.15);color:var(--accent-3)"><i
+                            class="fas fa-road"></i></div>
+                    <h3>Career Path</h3>
+                </div>
+                <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.8" id="recPath">-</p>
+                <div
+                    style="margin-top:12px;padding:12px;background:rgba(255,200,87,0.08);border-radius:var(--radius-sm)">
+                    <strong style="font-size:0.85rem">💰 Salary Range:</strong>
+                    <div style="color:var(--accent-4);font-size:0.85rem;margin-top:4px" id="recSalary">-</div>
+                </div>
+                <div
+                    style="margin-top:8px;padding:12px;background:rgba(108,99,255,0.08);border-radius:var(--radius-sm)">
+                    <strong style="font-size:0.85rem">🏢 Top Companies:</strong>
+                    <div style="color:var(--accent-1);font-size:0.85rem;margin-top:4px" id="recCompanies">-</div>
+                </div>
+            </div>
+
+            <!-- Extracted Text -->
+            <div class="dash-card" style="grid-column: span 2">
+                <div class="dash-card-header">
+                    <div class="dash-card-icon" style="background:rgba(255,200,87,0.15);color:var(--accent-4)"><i
+                            class="fas fa-file-alt"></i></div>
+                    <h3>Extracted Resume Text</h3>
+                </div>
+                <div class="extracted-text-box" id="extractedText"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 SmartHire AI. Built with ❤️ for students.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+</body>
+
+</html>

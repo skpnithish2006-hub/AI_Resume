@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Upload your resume for AI-powered analysis and job prediction">
+    <title>Upload Resume - SmartHire AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon"><i class="fas fa-brain"></i></div><span class="logo-text">Smart<span
+                        class="logo-highlight">Hire</span> AI</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="upload.html" class="nav-link active"><i class="fas fa-cloud-upload-alt"></i> Upload</a>
+                </li>
+                <li><a href="dashboard.html" class="nav-link"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+                <li><a href="interview.html" class="nav-link"><i class="fas fa-user-tie"></i> Interview</a></li>
+                <li><a href="aptitude.html" class="nav-link"><i class="fas fa-calculator"></i> Aptitude</a></li>
+                <li><a href="chatbot.html" class="nav-link"><i class="fas fa-robot"></i> AI Chat</a></li>
+                <li><a href="hr-profiles.html" class="nav-link"><i class="fas fa-users"></i> HR Profiles</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1><i class="fas fa-cloud-upload-alt"></i> Upload Your <span class="gradient-text">Resume</span></h1>
+        <p>Upload a PDF resume and let our AI analyze your skills and predict the perfect job role</p>
+    </div>
+
+    <section class="upload-section">
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <h3>Drag & Drop your Resume here</h3>
+            <p>or click to browse files (PDF only, max 16MB)</p>
+            <input type="file" id="fileInput" accept=".pdf">
+            <div class="file-info" id="fileInfo"><i class="fas fa-file-pdf"></i> <span id="fileName"></span></div>
+        </div>
+
+        <div style="text-align:center;margin-top:24px">
+            <button class="btn btn-primary btn-lg" id="analyzeBtn" style="display:none">
+                <i class="fas fa-search"></i> Analyze Resume
+            </button>
+        </div>
+
+        <div class="upload-progress" id="uploadProgress">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-text" id="progressText">Preparing...</div>
+        </div>
+    </section>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Analyzing your resume with AI...</p>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 SmartHire AI. Built with ❤️ for students.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- PDF.js library for client-side PDF parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>
